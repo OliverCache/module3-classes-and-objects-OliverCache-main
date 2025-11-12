@@ -70,14 +70,14 @@ public with sharing class ClassesObjectsMethods {
      */
     public static List<Boolean> checkStringContent(String input) {
         // Initialize a list to store the results
-        List<Boolean> results = new List<Boolean>{input};
+        List<Boolean> results = new List<Boolean>();
 
-        // Check if the results starts with 'Sales'
-        results.add(input != && input.startsWith('Sales'));
+        // Check if the string starts with 'Sales'
+        results.add(input != null && input.startsWith('Sales'));
         // Check if the string ends with 'Force'
-        results.add(input != && input.endsWith('Force'));   
+        results.add(input != null && input.endsWith('Force'));   
         // Check if the string contains 'Awesome'
-        results.add(input != && input.contains('Awesome'));
+        results.add(input != null && input.contains('Awesome'));
 
         return results; // Replace null with the variable you used to store the result
     }
@@ -91,13 +91,15 @@ public with sharing class ClassesObjectsMethods {
      */
     public static String removeDuplicateWords(String sentence) {
         // Split the sentence into words
-
+        List<String> words = sentence.split('\\s+');
         // Create a set to store the unique words
-
+        Set<String> uniqueWords = new Set<String>();
         // Add each word to the set
-
+        for (String word : words) {
+            uniqueWords.add(word);
+        }
         // Join the unique words back into a sentence
-
+        return String.join(new List<String>(uniqueWords), ' ');
         // Return the sentence with unique words
         return null; // Replace null with the variable you used to store the result
     }
@@ -112,16 +114,20 @@ public with sharing class ClassesObjectsMethods {
      */
     public static Integer countVowels(String str) {
         // Initialize the result Integer
+        Integer result = 0;
+        
+        // Split the string into individual characters
+        
+        List<String> characters = str.toLowerCase().split('');
 
-        /*
-        for () {
-            // get individual characters from the string - hint use substring or split
+        for (String c : characters) { 
             // check if the character is a vowel
-            // if it is a vowel, increment the result Integer
+            if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
+            //increment the result Integer
+            result++;
+            }
         }
-        */
-
-        return null; // Replace null with the variable you used to store the result
+        return result; 
     }
 
     /**
@@ -136,16 +142,25 @@ public with sharing class ClassesObjectsMethods {
         List<String> scientistNames = new List<String>{'Tim Berners-Lee', 'Alan Turing', 'Grace Hopper', 'Donald Knuth', 'Guido van Rossum', 'Ken Thompson', 'Stephen Hawking'};
 
         // The variable to store the concatenated string
+        String result = '';
+
+        // The variable to store filterend names
+        List<String> filteredNames = new List<String>();
 
         // Loop through the list of scientists' names
-
+        for (String name : scientistNames) {
+        
             // If the name doesn't contain the letter 'G', skip this iteration
-
+            if (name.toLowerCase().contains('g')) { 
+                continue;
+            }
             // Add the name to the result string, followed by a comma
-
+                filteredNames.add(name);
+            }
         // Remove the last comma from the result string
+        String result = String.join(filteredNames,',');
 
-        return null; // Replace null with the variable you used to store the result
+        return result;
     }
 
     /**
@@ -158,11 +173,12 @@ public with sharing class ClassesObjectsMethods {
      */
     public static Double calculateDifferenceOfSquares(Double a, Double b) {
         // Square the input numbers using the Math.pow() function
-
+        Double aSquared = Math.pow(a, 2);
+        Double bSquared = Math.pow(b, 2);
         // Calculate the absolute difference using Math.abs() function
-
+        Double difference = Math.abs(aSquared - bSquared);
         // Return the result
-        return null; // Replace null with the variable you used to store the result
+        return difference;  
     }
 
     /**
@@ -173,9 +189,13 @@ public with sharing class ClassesObjectsMethods {
      */
     public static Integer generateRandomNumber() {
         // Use Math class to generate number between 50 and 100
+        Integer min = 50;
+        Integer max = 100;
 
         // Return the random integer
-        return null; // Replace null with the variable you used to store the result
+        Integer randomNumber = Integer.valueOf(Math.round(Math.random() * (max - min) + min));
+
+        return randomNumber; // Replace null with the variable you used to store the result
     }
 
     /**
@@ -186,11 +206,11 @@ public with sharing class ClassesObjectsMethods {
      */
     public static String getCurrentDate() {
         // Get the todays date
-
+        Date currentDate = Date.today();
         // Format the current date
-
+        String formatted = currentDate.format();
         // Return the result
-        return null; // Replace null with the variable you used to store the result
+        return formatted; // Replace null with the variable you used to store the result
     }
 
     /**
@@ -201,14 +221,22 @@ public with sharing class ClassesObjectsMethods {
      */
     public static String getDayOfWeek(DateTime dt) {
         // Define a map of day of the week as a key and day number as the value
-        // Monday = 1, Tuesday = 2, etc.
+        Map<String, String> dayOfWeekMap = new Map<String, String>{
+            'Monday' => '1',
+            'Tuesday' => '2',
+            'Wednesday' => '3',
+            'Thursday' => '4',
+            'Friday' => '5',
+            'Saturday' => '6',
+            'Sunday' => '7'
+        };
 
         // Get the day name using .format('EEEE');
-
+        String dayName = dt.format('EEEE');
         // Get the day number from the map using the day name
-
+        String dayNumber = dayOfWeekMap.get(dayName);
         // Return the result as a string
-        return null; // Replace null with the variable you used to store the result
+        return dayNumber; // Replace null with the variable you used to store the result
     }
 
 
@@ -223,9 +251,17 @@ public with sharing class ClassesObjectsMethods {
      */
     public static Integer calculateYearDifference(Date d1, Date d2) {
 
-        // Subtract the difference in years
+        // Check if either of the dates is null
+        if (d1 == null || d2 == null) {
+            return null;
+        }
 
-        return null; // Replace null with the variable you used to store the result
+        // Subtract the difference in years
+        Integer yearDifference = d2.year() - d1.year();
+        // Get the absolute value to avoid negative results
+        yearDifference = Math.abs(yearDifference);
+
+        return yearDifference; // Replace null with the variable you used to store the result
     }
 
     /**
