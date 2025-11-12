@@ -274,18 +274,22 @@ public with sharing class ClassesObjectsMethods {
     public class Book {
         // Declare three public instance variables - title, author, pages
         // title
+        public String title;
         // author
+        public String author;
         // pages
+        public Integer pages;
     
         // Book constructor to initialize the title and author
-        public Book() {
+        public Book( String t, String a) {
             // Initialize the title and author
+            title = t;
+            author = a;
         }
-    
         // Method that returns the details of the book
         public String getBookDetails() {
             // return A string containing the details of the book in the format "Title: <title>, Author: <author>"
-            return null; // Replace null with the variable you used to store the result
+            return title + ' by ' + author + ' has ' + pages + ' pages';
         }
     }
     
@@ -298,11 +302,13 @@ public with sharing class ClassesObjectsMethods {
      */
     public static String createAndGetBookDetails() {
         // Create a Book object with title "A Brief History of Time" and author "Stephen Hawking"
+        Book myBook = new Book('A Brief History of Time', 'Stephen Hawking');
 
         // Call the getBookDetails method on the book object to get the details of the book
+        String bookDetails = myBook.getBookDetails();
 
         // Return the details of the book
-        return null; // Replace null with the variable you used to store the result
+        return bookDetails; // Replace null with the variable you used to store the result
     }
 
     /**
@@ -316,18 +322,20 @@ public with sharing class ClassesObjectsMethods {
      */
     public static List<Book> generateBookList(Book myBook1) {
         // Create a list of books
-
-        // Update the title and author of myBook1
-
+        List<Book> books = new List<Book>{
+            new Book('Harry Potter and the Chamber of Secrets', 'J.K. Rowling')
+        };
         // Update the pages for myBook1 to 352
+        books[0].pages = 352;
 
         // Create a new Book object with title "A Brief History of Time" and author "Stephen Hawking"
-
+        new secondBook = new Book('A Brief History of Time', 'Stephen Hawking');
         // Update the pages for A Brief History of Time to 256
-
+        secondBook.pages = 256;
         // Add the book to the list
+        books.add(secondBook);
         
-        return null; // Replace null with the variable you used to store the result      
+        return books; // Replace null with the variable you used to store the result      
     }
 
 
@@ -340,20 +348,38 @@ public with sharing class ClassesObjectsMethods {
      */
     public class Person {
         // Declare private two instance variables - (TEXT) name and (Number) age
+        private String name;
+        private Integer age;
         
         // Constructor to initialize the name and age
+        public Person(String name, Integer age) {
+            // Initialize the name and age
+            this.name = name;
+            this.age = age;
+        }
     
-        // Method introduceYourself that returns the details of the person        
-        // Return a string in the format "Hello, my name is <name> and I am <age> years old."
-        // For example, introduceYourself() should return a string like "Hello, my name is John Doe and I am 28 years old."
-
+        // Method introduceYourself that returns the details of the person
+        public String introduceYourself() {
+            // Return a string in the format "Hello, my name is <name> and I am <age> years old."
+            return 'Hello, my name is ' + name + ' and I am ' + age + ' years old.';
+        } 
         // Getter method that returns the name of the person
-
+        public String getName() {
+            return name;
+        }
         // Getter method that returns the age of the person
-
+        public String getAge() {
+            return age;
+        }
         // Setter method that sets the name of the person
+        public void setName(String name) {
+            this.name = name;
+        }
 
         // Setter method that sets the age of the person
+        public void setAge(Integer age) {
+            this.age = age;
+        }
     }
 
     /**
